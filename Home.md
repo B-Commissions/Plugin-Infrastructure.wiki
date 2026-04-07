@@ -40,6 +40,14 @@ Full-screen UI framework with hierarchical screens, dialogs, and per-player stat
 - [Event Routing](UI-Event-Routing) -- Button and text input dispatch
 - [Examples](UI-Examples) -- Multi-screen UI with pagination and dialogs
 
+### [SnapLogic](SnapLogic-Home)
+Snap-point system for attaching barricades to defined positions on host barricades.
+- [Getting Started](SnapLogic-Getting-Started) -- Setup and core concepts
+- [Snap Points](SnapLogic-Snap-Points) -- Defining attachment points and asset filtering
+- [Configuration](SnapLogic-Configuration) -- SnapLogicConfig options
+- [Events](SnapLogic-Events) -- Snap lifecycle hooks
+- [Examples](SnapLogic-Examples) -- Weapon racks, shelves, targeted snapping
+
 ### [Zones](Zones-Home)
 Advanced zone management with triggers, persistent storage, flags, and administration.
 - [Installation](Zones-Installation) -- Setup as plugin or library
