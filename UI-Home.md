@@ -4,7 +4,11 @@ BlueBeard.UI is a framework for building full-screen UIs using Unturned's `Effec
 
 ## Features
 
-- **Hierarchical IUI -> IUIScreen -> IUIDialog model** -- organize your UI into a top-level container, switchable pages/tabs, and modal popup dialogs.
+- **Generic-type-resolved registration** -- `RegisterUI<TUI>()` / `OpenUI<TUI>()` / `SetScreen<TScreen>()` / `OpenDialog<TDialog>()` -- no instance references to hold and pass around.
+- **Hierarchical IUI -> IUIScreen -> IUIDialog model** -- organise UI into a top-level container, switchable pages/tabs, and modal popup dialogs.
+- **UIBuilder declaration** -- each `IUI<TSelf>` declares its screens and dialogs in a `Configure(UIBuilder)` method. UIManager instantiates and caches them once during registration.
+- **Abstract base classes** -- `UIBase`, `UIScreenBase`, `UIDialogBase` provide virtual no-op implementations so subclasses only override what they need.
+- **Push update system** -- `PushUpdate`, `PushUpdateAll<TUI>`, `PushUpdateToScreen<TScreen>` let external managers notify the active UI of state changes. Dispatch chain: dialog → screen → IUI, first handler that returns `true` consumes the update.
 - **Automatic event routing for buttons and text inputs** -- UIManager hooks `EffectManager.onEffectButtonClicked` and `onEffectTextCommitted` globally and delivers events to the correct IUI instance.
 - **Per-player state management (UIPlayerComponent)** -- a `MonoBehaviour` attached to each player tracks which UI, screen, and dialog are active, plus an arbitrary `Dictionary<string, object>` for page numbers, selected IDs, pending input, and anything else.
 - **Modal cursor management** -- `OpenUI` enables the modal cursor flag automatically; `CloseUI` disables it.
@@ -14,8 +18,8 @@ BlueBeard.UI is a framework for building full-screen UIs using Unturned's `Effec
 
 | Page | Description |
 |------|-------------|
-| [Getting Started](UI-Getting-Started) | Project setup, architecture overview, lifecycle, and event flow |
-| [Interfaces](UI-Interfaces) | Full reference for IUI, IUIScreen, and IUIDialog |
+| [Getting Started](UI-Getting-Started) | Project setup, architecture, registration via `UIBuilder`, push updates overview |
+| [Interfaces](UI-Interfaces) | Full reference for IUI, IUI&lt;TSelf&gt;, IUIScreen, IUIDialog, UIBuilder |
 | [Player State](UI-Player-State) | UIContext and UIPlayerComponent -- per-player tracking and custom state |
-| [Event Routing](UI-Event-Routing) | How button clicks and text inputs travel from EffectManager to your code |
-| [Examples](UI-Examples) | Complete implementation examples: multi-screen UI, pagination, dialogs, async loading |
+| [Event Routing](UI-Event-Routing) | Button / text input routing and push-update dispatch |
+| [Examples](UI-Examples) | Multi-screen faction UI with push updates |

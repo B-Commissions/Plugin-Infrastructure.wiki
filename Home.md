@@ -11,6 +11,13 @@ Foundation library: configuration management, IManager lifecycle, command framew
 - [Helpers](Core-Helpers) -- ThreadHelper, MessageHelper, SurfaceHelper, BarricadeHelper
 - [Examples](Core-Examples) -- Complete plugin example
 
+### [Cooldowns](Cooldowns-Home)
+Centralised cooldown / timer tracking. In-memory by default with an optional MySQL-backed variant for cooldowns that must survive server restarts.
+- [Getting Started](Cooldowns-Getting-Started) -- Setup and TryUse patterns
+- [Cooldown Manager](Cooldowns-Cooldown-Manager) -- Full API reference and key conventions
+- [Persistence](Cooldowns-Persistence) -- Enabling PersistentCooldownManager with BlueBeard.Database
+- [Examples](Cooldowns-Examples) -- Dash, ability slots, per-shop restock, global lockout
+
 ### [Database](Database-Home)
 Lightweight MySQL ORM with attribute-based entities and LINQ-to-SQL expressions.
 - [Getting Started](Database-Getting-Started) -- Setup and initialization
@@ -25,6 +32,13 @@ Managed effect emitter system with spatial patterns and audience targeting.
 - [Audiences](Effects-Audiences) -- AllPlayers, SinglePlayer, PlayerGroup, custom
 - [Examples](Effects-Examples) -- One-shot, repeating, filtered, and custom effects
 
+### [Events](Events-Home)
+Typed event bus with [Flags] enum masking. Publish and subscribe to domain events across a plugin without tight coupling between producers and consumers.
+- [Getting Started](Events-Getting-Started) -- Setup and publish/subscribe basics
+- [Event Bus](Events-Event-Bus) -- EventBus&lt;T&gt; and EventBusManager API reference
+- [Contexts](Events-Contexts) -- EventContext&lt;T&gt;, the Cancelled flag, payload conventions
+- [Examples](Events-Examples) -- Faction events, zone events, cancellation patterns
+
 ### [Holograms](Holograms-Home)
 Proximity-based 3D hologram system with pooled UI overlays.
 - [Getting Started](Holograms-Getting-Started) -- Setup and core concepts
@@ -32,13 +46,19 @@ Proximity-based 3D hologram system with pooled UI overlays.
 - [Dynamic Updates](Holograms-Dynamic-Updates) -- Runtime updates and events
 - [Examples](Holograms-Examples) -- Shop holograms, instanced displays, filtering
 
-### [UI](UI-Home)
-Full-screen UI framework with hierarchical screens, dialogs, and per-player state.
-- [Getting Started](UI-Getting-Started) -- Setup and architecture
-- [Interfaces](UI-Interfaces) -- IUI, IUIScreen, IUIDialog reference
-- [Player State](UI-Player-State) -- UIContext and UIPlayerComponent
-- [Event Routing](UI-Event-Routing) -- Button and text input dispatch
-- [Examples](UI-Examples) -- Multi-screen UI with pagination and dialogs
+### [Items](Items-Home)
+Item state encoding and per-asset behaviour registry. Low-level byte-array helpers plus a high-level handler interface for equip / dequip / use / drop / pickup hooks.
+- [Getting Started](Items-Getting-Started) -- Installation and when to use which subsystem
+- [State Encoding](Items-State-Encoding) -- ItemStateEncoder API and the safety validator
+- [Behaviour Registry](Items-Behaviour-Registry) -- ItemBehaviourManager, IItemBehaviour, ItemBehaviourBase
+- [Examples](Items-Examples) -- Storage crate, locked medkit, ownership-veto pickups
+
+### [MiniGames](MiniGames-Home)
+Framework for timed, interactive mini-games layered over Unturned's effect system. Handles the full lifecycle (start → tick → input → end) so implementations only define the game logic.
+- [Getting Started](MiniGames-Getting-Started) -- Setup, writing a handler
+- [Definitions and Handlers](MiniGames-Definitions-and-Handlers) -- MiniGameDefinition, IMiniGameHandler reference
+- [Lifecycle](MiniGames-Lifecycle) -- State transitions, UI precedence, completion ordering
+- [Examples](MiniGames-Examples) -- Hotwire, reaction test, colour-match
 
 ### [SnapLogic](SnapLogic-Home)
 Snap-point system for attaching barricades to defined positions on host barricades.
@@ -47,6 +67,14 @@ Snap-point system for attaching barricades to defined positions on host barricad
 - [Configuration](SnapLogic-Configuration) -- SnapLogicConfig options
 - [Events](SnapLogic-Events) -- Snap lifecycle hooks
 - [Examples](SnapLogic-Examples) -- Weapon racks, shelves, targeted snapping
+
+### [UI](UI-Home)
+Full-screen UI framework with generic-type-resolved screens and dialogs, plus a push-update system for external state changes.
+- [Getting Started](UI-Getting-Started) -- Setup and architecture
+- [Interfaces](UI-Interfaces) -- IUI, IUIScreen, IUIDialog, UIBuilder reference
+- [Player State](UI-Player-State) -- UIContext and UIPlayerComponent
+- [Event Routing](UI-Event-Routing) -- Button, text input, and push-update dispatch
+- [Examples](UI-Examples) -- Multi-screen UI with pagination, dialogs, and push updates
 
 ### [Zones](Zones-Home)
 Advanced zone management with triggers, persistent storage, flags, and administration.
