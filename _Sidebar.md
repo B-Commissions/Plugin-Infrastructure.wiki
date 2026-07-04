@@ -30,6 +30,7 @@
 - [Relationships](Database-Relationships)
 - [Queries](Database-Queries)
 - [Migrations](Database-Migrations)
+- [Lifecycle Hooks](Database-Lifecycle-Hooks)
 - [Converters](Database-Converters)
 - [Examples](Database-Examples)
 
@@ -60,13 +61,6 @@
 - [State Encoding](Items-State-Encoding)
 - [Behaviour Registry](Items-Behaviour-Registry) — items, barricades, structures, vehicles, zombies, animals
 - [Examples](Items-Examples)
-
-### MiniGames
-- [Overview](MiniGames-Home)
-- [Getting Started](MiniGames-Getting-Started)
-- [Definitions and Handlers](MiniGames-Definitions-and-Handlers)
-- [Lifecycle](MiniGames-Lifecycle)
-- [Examples](MiniGames-Examples)
 
 ### SnapLogic
 - [Overview](SnapLogic-Home)

@@ -37,7 +37,8 @@ Centralised cooldown / timer tracking. In-memory by default with an optional MyS
 Lightweight MySQL ORM with attribute-based entities and LINQ-to-SQL expressions.
 - [Getting Started](Database-Getting-Started) -- Setup and initialization
 - [Entities](Database-Entities) -- Defining entities with attributes
-- [Queries](Database-Queries) -- CRUD operations and expression support
+- [Queries](Database-Queries) -- CRUD operations, composable queries, transactions, batch ops
+- [Lifecycle Hooks](Database-Lifecycle-Hooks) -- Before/After Insert/Update/Delete entity callbacks
 - [Examples](Database-Examples) -- Complete plugin with database operations
 
 ### [Effects](Effects-Home)
@@ -67,13 +68,6 @@ State encoding and per-asset behaviour registries for **items, barricades, struc
 - [State Encoding](Items-State-Encoding) -- `StateWriter` / `StateReader` cursor + `ItemStateEncoder` static + safety validator
 - [Behaviour Registry](Items-Behaviour-Registry) -- All six managers, what's auto-dispatched vs manual
 - [Examples](Items-Examples) -- Storage crate, locked medkit, ownership-veto pickups, VIP vehicle, salvage protection, tanky animal
-
-### [MiniGames](MiniGames-Home)
-Framework for timed, interactive mini-games layered over Unturned's effect system. Handles the full lifecycle (start → tick → input → end) so implementations only define the game logic.
-- [Getting Started](MiniGames-Getting-Started) -- Setup, writing a handler
-- [Definitions and Handlers](MiniGames-Definitions-and-Handlers) -- MiniGameDefinition, IMiniGameHandler reference
-- [Lifecycle](MiniGames-Lifecycle) -- State transitions, UI precedence, completion ordering
-- [Examples](MiniGames-Examples) -- Hotwire, reaction test, colour-match
 
 ### [SnapLogic](SnapLogic-Home)
 Snap-point system for attaching barricades to defined positions on host barricades.

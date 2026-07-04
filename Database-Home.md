@@ -11,7 +11,8 @@ BlueBeard.Database is a lightweight MySQL ORM for Unturned plugins running Rocke
 - [Queries](Database-Queries) -- CRUD operations reference, including the raw-SQL escape hatches
 - [Converters](Database-Converters) -- mapping non-primitive CLR types (Guid, byte[], TimeSpan, custom)
 - [Relationships](Database-Relationships) -- foreign keys, `HasMany`, `BelongsTo`
-- [Migrations](Database-Migrations) -- schema evolution via `MigrationMode`
+- [Migrations](Database-Migrations) -- schema evolution via `MigrationMode` and versioned `IMigration` steps
+- [Lifecycle Hooks](Database-Lifecycle-Hooks) -- Before/After Insert/Update/Delete entity callbacks
 - [Examples](Database-Examples) -- full plugin implementation examples
 
 ---
